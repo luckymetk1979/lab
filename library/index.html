@@ -24,6 +24,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-u
 header .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 h1{font:900 clamp(34px,5vw,52px)/1.05 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 10px}
 .lede{margin:0;color:var(--mute);max-width:36em}
+.upd{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .figs{display:flex;gap:28px;flex-wrap:wrap}
 .figs div{white-space:nowrap}
 .figs b{display:block;font:900 34px/1 "Noto Serif KR",serif;font-variant-numeric:tabular-nums}
@@ -97,6 +98,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
   <div>
     <h1>Optimist's Library</h1>
     <p class="lede">오랫동안 읽고 블로그에 남긴 책들을 한 곳에 꽂아 두었습니다. 책마다 요약과 제가 밑줄 그은 문장, 원래 리뷰 글 링크가 들어 있습니다.</p>
+    <p class="upd" id="upd"></p>
   </div>
   <div class="figs" id="figs"></div>
 </div>
@@ -211,6 +213,7 @@ $('#tQuotes').onclick=()=>setView('quotes');
 
 fetch('books.json').then(r=>r.json()).then(j=>{
   D=j;D.books.forEach(b=>byId[b.id]=b);
+  if(j.updated){const [y,m]=j.updated.split('-');$('#upd').textContent=`${y}년 ${+m}월 업데이트`;}
   shelf();figs();render();
 }).catch(()=>{$('#main').innerHTML='<div class="empty">책 목록을 불러오지 못했습니다. 새로고침해 주세요.</div>'});
 }
